@@ -2,6 +2,25 @@
 
 **Goal:** Master the AWS CLI, understand where credentials come from, write resilient Python code with `boto3`, and trace cold vs. warm Lambda invocations with AWS X-Ray.
 
+---
+
+## 🛠️ Step 0: EC2 Workspace Setup & Repository Clone
+
+**What this step does:** Updates your EC2 control instance, installs Python 3, `pip`, `git`, and `boto3`, and clones the course repository so `sdk1_demo.py` and `lambda_function.py` are ready in your working directory.
+
+```bash
+# 1. Update OS and install Python 3, pip, and Git (run once on a new EC2)
+sudo yum update -y
+sudo yum install python3 python3-pip git -y
+
+# 2. Install AWS SDK for Python
+pip3 install boto3
+
+# 3. Clone the course repository and enter Module 5.1 directory
+git clone https://github.com/cloude-user/task.git
+cd ~/task/assignments/module_5/module_5.1_cli_sdk_xray
+```
+
 > [!TIP]
 > **Windows PowerShell vs. Linux/EC2 Bash:** Every step below provides **both** Windows PowerShell and Bash commands so you can follow along regardless of whether you are on your laptop or an EC2 instance.
 

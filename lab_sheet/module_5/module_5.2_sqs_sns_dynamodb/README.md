@@ -4,6 +4,25 @@
 
 ---
 
+## 🛠️ Step 0: EC2 Workspace Setup & Repository Clone
+
+**What this step does:** Updates your EC2 control instance, installs Python 3, `pip`, `git`, and `boto3`, and clones the course repository before moving into the Module 5.2 directory.
+
+```bash
+# 1. Update OS and install Python 3, pip, and Git (run once on a new EC2)
+sudo yum update -y
+sudo yum install python3 python3-pip git -y
+
+# 2. Install AWS SDK for Python
+pip3 install boto3
+
+# 3. Clone the course repository and enter Module 5.2 directory
+git clone https://github.com/cloude-user/task.git
+cd ~/task/assignments/module_5/module_5.2_sqs_sns_dynamodb
+```
+
+---
+
 ## Lab 1: SQS Basics and the Visibility Timeout
 
 **Goal:** Send a message, receive it without deleting it, and observe it reappear after the 30-second visibility timeout with an incremented `ApproximateReceiveCount`.

@@ -2,6 +2,25 @@
 
 **Goal:** Design a DynamoDB table with a partition key, sort key, and Global Secondary Index (GSI), perform Python CRUD & optimistic locking, enable TTL and Streams, and accelerate reads using an Amazon ElastiCache Serverless Valkey cache (cache-aside pattern).
 
+---
+
+## 🛠️ Step 0: EC2 Workspace Setup & Repository Clone
+
+**What this step does:** Updates your EC2 control instance, installs Python 3, `pip`, `git`, `boto3`, and `valkey`, and clones the course repository before moving into the Module 5.3 directory.
+
+```bash
+# 1. Update OS and install Python 3, pip, and Git (run once on a new EC2)
+sudo yum update -y
+sudo yum install python3 python3-pip git -y
+
+# 2. Install AWS SDK and Valkey Python client
+pip3 install boto3 valkey
+
+# 3. Clone the course repository and enter Module 5.3 directory
+git clone https://github.com/cloude-user/task.git
+cd ~/task/assignments/module_5/module_5.3_dynamodb_valkey
+```
+
 > [!TIP]
 > **Windows Git Bash Users:** Use the **Bash** blocks (and use `python` instead of `python3` if needed).  
 > **Windows PowerShell Users:** Use the **PowerShell** blocks.
