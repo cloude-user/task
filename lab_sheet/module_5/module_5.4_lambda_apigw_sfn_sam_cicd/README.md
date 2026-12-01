@@ -17,14 +17,15 @@ sudo yum install python3 python3-pip git zip -y
 # 2. Install AWS SAM CLI (required for Labs 4 & 5)
 pip3 install aws-sam-cli
 
-# 3. Clone the course repository and enter Module 5.4 directory
-git clone https://github.com/cloude-user/task.git
+# 3. Clone the course repository (module/6 branch) and enter Module 5.4 directory
+git clone -b module/6 https://github.com/cloude-user/task.git
+cd ~/task/lab_sheet/module_5/module_5.4_lambda_apigw_sfn_sam_cicd
 
 # 4. Set region, disable pager, and grab Account ID
 export AWS_DEFAULT_REGION=us-east-1
 export AWS_PAGER=""
 export MSYS_NO_PATHCONV=1
-ACC=$(aws sts get-caller-identity --query Account --output text)
+export ACC=$(aws sts get-caller-identity --query Account --output text)
 echo "Account=$ACC"
 ```
 
@@ -40,6 +41,8 @@ echo "Account=$ACC"
 
 ### 1. Create IAM Role & Deploy Function (`hello/` folder already has `trust.json` & `lambda_function.py`)
 ```bash
+cd hello
+ACC=$(aws sts get-caller-identity --query Account --output text)
 
 aws iam create-role --role-name corecompute-lab-fn-role --assume-role-policy-document file://trust.json --query Role.Arn --output text
 aws iam attach-role-policy --role-name corecompute-lab-fn-role --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
@@ -102,6 +105,7 @@ sleep 3
 curl -s "$API/hello?name=Asha"; echo
 curl -s "$API/hello"; echo
 curl -s "$API/Hello"; echo
+cd ..
 ```
 
 ---
@@ -112,7 +116,8 @@ curl -s "$API/Hello"; echo
 
 ### 1. Create Step Functions IAM Role
 ```bash
-cd sfn/
+cd sfn
+ACC=$(aws sts get-caller-identity --query Account --output text)
 
 cat > sfnpolicy.json << EOF
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"lambda:InvokeFunction","Resource":"arn:aws:lambda:us-east-1:$ACC:function:corecompute-lab-hello"}]}
@@ -160,6 +165,7 @@ E2=$(aws stepfunctions start-execution --state-machine-arn $SM --input '{}' --qu
 sleep 7
 aws stepfunctions describe-execution --execution-arn $E1 --query "[status,output]" --output text
 aws stepfunctions describe-execution --execution-arn $E2 --query "[status,error,cause]" --output text
+cd ..
 ```
 
 ---
@@ -170,7 +176,7 @@ aws stepfunctions describe-execution --execution-arn $E2 --query "[status,error,
 
 ### 1. Validate & Deploy Guided
 ```bash
-cd corecompute-hello-sam/
+cd corecompute-hello-sam
 sam validate
 sam deploy --guided
 ```
@@ -194,6 +200,7 @@ curl -s "$URL?name=Asha"; echo; curl -s "$URL"; echo
 sed -i 's/Hello, {name}/Hi, {name}/' src/app.py
 sam deploy
 curl -s "$URL?name=Asha"; echo
+cd ..
 ```
 
 ---
@@ -205,6 +212,7 @@ curl -s "$URL?name=Asha"; echo
 ### 1. Create CodeCommit Repo & Push First Commit
 ```bash
 cd corecompute-hello-sam
+ACC=$(aws sts get-caller-identity --query Account --output text)
 
 git config --global credential.helper '!aws codecommit credential-helper $@'
 git config --global credential.UseHttpPath true
@@ -269,6 +277,7 @@ git commit -am "new greeting"
 git push
 sleep 75
 curl -s "$URL?name=Asha"; echo
+cd ..
 ```
 
 ---
@@ -279,6 +288,7 @@ curl -s "$URL?name=Asha"; echo
 
 ```bash
 cd ver
+ACC=$(aws sts get-caller-identity --query Account --output text)
 
 zip -q v1.zip lambda_function.py
 aws lambda create-function --function-name corecompute-lab-versions --runtime python3.13 \
@@ -301,6 +311,7 @@ for i in $(seq 20); do
   aws lambda invoke --function-name corecompute-lab-versions:prod --cli-binary-format raw-in-base64-out --payload '{"name":"Asha"}' out.json > /dev/null
   cat out.json; echo
 done | sort | uniq -c
+cd ..
 ```
 
 ---
@@ -319,8 +330,9 @@ aws codebuild delete-project --name corecompute-lab-hello-build
 aws codecommit delete-repository --repository-name corecompute-lab-hello-sam
 aws s3 rb s3://corecompute-lab-pipeline-$ACC --force
 
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd/corecompute-hello-sam
+cd corecompute-hello-sam
 sam delete --no-prompts --stack-name corecompute-lab-hello-sam --region us-east-1
+cd ..
 
 aws stepfunctions delete-state-machine --state-machine-arn $SM
 aws apigatewayv2 delete-api --api-id $APIID
