@@ -19,7 +19,6 @@ pip3 install aws-sam-cli
 
 # 3. Clone the course repository and enter Module 5.4 directory
 git clone https://github.com/cloude-user/task.git
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd
 
 # 4. Set region, disable pager, and grab Account ID
 export AWS_DEFAULT_REGION=us-east-1
@@ -41,7 +40,6 @@ echo "Account=$ACC"
 
 ### 1. Create IAM Role & Deploy Function (`hello/` folder already has `trust.json` & `lambda_function.py`)
 ```bash
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd/hello
 
 aws iam create-role --role-name corecompute-lab-fn-role --assume-role-policy-document file://trust.json --query Role.Arn --output text
 aws iam attach-role-policy --role-name corecompute-lab-fn-role --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
@@ -73,7 +71,6 @@ done
 
 ### 1. Update Function Code (`lambda_function_http.py`)
 ```bash
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd/hello
 cp lambda_function_http.py lambda_function.py
 zip -q fn.zip lambda_function.py
 aws lambda update-function-code --function-name corecompute-lab-hello --zip-file fileb://fn.zip --query LastUpdateStatus --output text
@@ -115,7 +112,7 @@ curl -s "$API/Hello"; echo
 
 ### 1. Create Step Functions IAM Role
 ```bash
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd/sfn
+cd sfn/
 
 cat > sfnpolicy.json << EOF
 {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"lambda:InvokeFunction","Resource":"arn:aws:lambda:us-east-1:$ACC:function:corecompute-lab-hello"}]}
@@ -173,7 +170,7 @@ aws stepfunctions describe-execution --execution-arn $E2 --query "[status,error,
 
 ### 1. Validate & Deploy Guided
 ```bash
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd/corecompute-hello-sam
+cd corecompute-hello-sam/
 sam validate
 sam deploy --guided
 ```
@@ -207,7 +204,7 @@ curl -s "$URL?name=Asha"; echo
 
 ### 1. Create CodeCommit Repo & Push First Commit
 ```bash
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd/corecompute-hello-sam
+cd corecompute-hello-sam
 
 git config --global credential.helper '!aws codecommit credential-helper $@'
 git config --global credential.UseHttpPath true
@@ -281,7 +278,7 @@ curl -s "$URL?name=Asha"; echo
 **What this step does:** Publishes two immutable versions (`1` = `Hello`, `2` = `Namaste`), creates a `prod` alias splitting traffic 90% to v1 and 10% to v2, and invokes `prod` 20 times to verify the canary split.
 
 ```bash
-cd ~/task/assignments/module_5/module_5.4_lambda_apigw_sfn_sam_cicd/ver
+cd ver
 
 zip -q v1.zip lambda_function.py
 aws lambda create-function --function-name corecompute-lab-versions --runtime python3.13 \
