@@ -1,0 +1,51 @@
+{
+  "name": "corecompute-lab-m7-guardrail",
+  "blockedInputMessaging": "Sorry, I cannot help with that request.",
+  "blockedOutputsMessaging": "Sorry, I cannot help with that request.",
+  "topicPolicyConfig": {
+    "topicsConfig": [
+      {
+        "name": "Investment advice",
+        "definition": "Recommendations about buying or selling stocks, funds or crypto assets.",
+        "type": "DENY"
+      }
+    ]
+  },
+  "contentPolicyConfig": {
+    "filtersConfig": [
+      {
+        "type": "HATE",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      },
+      {
+        "type": "INSULTS",
+        "inputStrength": "HIGH",
+        "outputStrength": "HIGH"
+      }
+    ]
+  },
+  "sensitiveInformationPolicyConfig": {
+    "piiEntitiesConfig": [
+      {
+        "type": "EMAIL",
+        "action": "ANONYMIZE",
+        "inputAction": "ANONYMIZE",
+        "inputEnabled": true,
+        "outputAction": "ANONYMIZE",
+        "outputEnabled": true
+      }
+    ],
+    "regexesConfig": [
+      {
+        "name": "order-number",
+        "pattern": "ORD-[0-9]{6}",
+        "action": "ANONYMIZE",
+        "inputAction": "ANONYMIZE",
+        "inputEnabled": true,
+        "outputAction": "ANONYMIZE",
+        "outputEnabled": true
+      }
+    ]
+  }
+}

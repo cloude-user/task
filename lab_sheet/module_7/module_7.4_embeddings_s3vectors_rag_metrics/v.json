@@ -1,0 +1,9 @@
+[
+  {"key": "cat", "data": {"float32": [0.9, 0.1, 0.0]}, "metadata": {"word": "cat"}},
+  {"key": "kitten", "data": {"float32": [0.8, 0.2, 0.0]}, "metadata": {"word": "kitten"}},
+  {"key": "dog", "data": {"float32": [0.85, 0.15, 0.0]}, "metadata": {"word": "dog"}},
+  {"key": "car", "data": {"float32": [0.1, 0.9, 0.1]}, "metadata": {"word": "car"}},
+  {"key": "truck", "data": {"float32": [0.1, 0.85, 0.15]}, "metadata": {"word": "truck"}},
+  {"key": "pizza", "data": {"float32": [0.0, 0.1, 0.9]}, "metadata": {"word": "pizza"}},
+  {"key": "bread", "data": {"float32": [0.05, 0.1, 0.85]}, "metadata": {"word": "bread"}}
+]
